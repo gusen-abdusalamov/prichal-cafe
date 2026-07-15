@@ -325,6 +325,31 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.18; margin: 0;
   .header__inner { gap: 10px; }
   .brand { font-size: 17px; }
   .brand img { width: 34px; height: 34px; }
+
+  /* На телефоне корзина — не боковая панель, а карточка по центру экрана */
+  .cart {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    height: auto;
+    width: min(440px, calc(100vw - 28px));
+    max-width: calc(100vw - 28px);
+    max-height: min(86vh, 720px);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transform: translate(-50%, -50%) scale(.94);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform .28s cubic-bezier(.2, .8, .3, 1), opacity .24s ease, visibility .28s;
+  }
+  .cart.is-open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    visibility: visible;
+  }
+  .cart__head { padding: 18px 20px; }
+  .cart__items { padding: 14px 18px; }
+  .cart__foot { padding: 16px 20px 20px; }
 }
 /* на телефонах/планшетах в шапке оставляем только значок телефона —
    так полностью помещается название «Причал» */
